@@ -2,6 +2,8 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+  <script src="jazyk-en.js?v=f5a2e3f"></script>
+  <script src="jazyk.js?v=c8a0e71"></script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kváskový chléb a koláče v Telči – Pekárna U Splavu</title>
@@ -1187,7 +1189,7 @@ document.documentElement.classList.add('js');
       var dErr = checkDate();
       if (dErr){ dateMsg.textContent = dErr; errEl.textContent = dErr; dateEl.focus(); return; }
       var d = dateObj(dateEl.value);
-      var label = d.toLocaleDateString('cs-CZ', {weekday:'long', day:'numeric', month:'numeric'});
+      var label = d.toLocaleDateString(window.jazyk && jazyk.lang === 'en' ? 'en-GB' : 'cs-CZ', {weekday:'long', day:'numeric', month:window.jazyk && jazyk.lang === 'en' ? 'long' : 'numeric'});
       document.getElementById('done-date').textContent = 'Objednávku připravíme na ' + label + '.';
       var dl = document.getElementById('done-list');
       dl.innerHTML = '';
